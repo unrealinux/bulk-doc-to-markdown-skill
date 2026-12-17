@@ -37,8 +37,8 @@ BASE_EXTRAS = ["docx", "xls", "xlsx", "pptx", "pdf"]
 
 # Pin the release this wrapper and its docs were verified against: uv otherwise
 # resolves the newest markitdown on every fresh cache, and behavior documented
-# for 0.1.8 could change underfoot.
-MARKITDOWN_VERSION = "0.1.8"
+# for 0.1.10 could change underfoot.
+MARKITDOWN_VERSION = "0.1.10"
 
 
 def markitdown_requirement(extras):
@@ -59,7 +59,7 @@ def markitdown_requirement(extras):
 
 DEFAULT_WITH = markitdown_requirement(BASE_EXTRAS)
 
-# Extras that exist in markitdown 0.1.8, for the --extra help text.
+# Extras that exist in markitdown 0.1.10, for the --extra help text.
 KNOWN_EXTRAS = [
     "all", "audio-transcription", "az-content-understanding", "az-doc-intel",
     "docx", "outlook", "pdf", "pptx", "xls", "xlsx", "youtube-transcription",
@@ -71,7 +71,7 @@ KNOWN_EXTRAS = [
 # missing uv installs it, which takes about a minute.
 PYTHON_REQUEST = "3.12"
 
-# What markitdown 0.1.8 actually reads, taken from its converters' accepted
+# What markitdown 0.1.10 actually reads, taken from its converters' accepted
 # extension lists. .doc and .ppt are NOT here: no converter accepts them and
 # there is no LibreOffice/antiword path in the package, so they fail with
 # UnsupportedFormatException. .gif/.bmp/.webp are not here either — the image

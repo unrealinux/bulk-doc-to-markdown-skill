@@ -26,7 +26,7 @@ This reference contains format-specific behavior, limitations, and tips for mark
       docintel_endpoint="https://<your-resource>.cognitiveservices.azure.com/"
   )
   ```
-  Verified against markitdown 0.1.8: the kwargs are `docintel_endpoint`,
+  Verified against markitdown 0.1.10: the kwargs are `docintel_endpoint`,
   `docintel_credential`, `docintel_file_types`, `docintel_api_version`. There is
   no `use_azure_odai` parameter. The CLI equivalent is `--use-docintel`, and the
   endpoint can also come from `MARKITDOWN_DOCINTEL_ENDPOINT`. Needs the
@@ -40,7 +40,7 @@ This reference contains format-specific behavior, limitations, and tips for mark
 
 ### .docx (Modern)
 - Excellent support: headings, tables, images, lists all preserved
-- Tracked changes are **not** converted, and 0.1.8 offers no way to include
+- Tracked changes are **not** converted, and 0.1.10 offers no way to include
   them: `include_formatting=True` is not a parameter anywhere in the installed
   source, and `MarkItDown(**kwargs)` swallows unknown kwargs silently, so the
   call appears to work and changes nothing.
@@ -56,7 +56,7 @@ This reference contains format-specific behavior, limitations, and tips for mark
   cannot match a style *name*; map `p` itself or add the style definition.
 
 ### .doc (Legacy) — not supported
-- There is **no LibreOffice path** in markitdown 0.1.8 (no office-conversion
+- There is **no LibreOffice path** in markitdown 0.1.10 (no office-conversion
   helper, no converter that accepts `.doc`), so a legacy `.doc` raises
   `UnsupportedFormatException`. Verified with a real OLE-format `.doc`.
 - **Fix at the source**: re-save the file as `.docx` in Word or LibreOffice and
@@ -79,7 +79,7 @@ This reference contains format-specific behavior, limitations, and tips for mark
   Verified on a two-sheet workbook: both `## SheetOne` and `## SheetTwo` come
   back.
 - There is no first-sheet-only mode, and no `file.xlsx::Sheet` pseudo-path:
-  0.1.8 ignores that selector rather than honoring it.
+  0.1.10 ignores that selector rather than honoring it.
 
 ### Tables
 - Tables are emitted as Markdown tables; there is no CSV flag in this wrapper
@@ -147,7 +147,7 @@ before metadata is even read.
 
 ## Audio Files (MP3, WAV, M4A)
 
-### Requirements (markitdown 0.1.8)
+### Requirements (markitdown 0.1.10)
 - The `audio-transcription` extra: `speech_recognition` + `pydub` + **ffmpeg** on PATH
 - `speech_recognition` decides the backend; with no cloud credentials configured it
   falls back to the Google Web Speech API, so transcription needs network access
@@ -213,7 +213,7 @@ uv run --with "markitdown[audio-transcription]" markitdown meeting.mp3
 4. **Warm the cache**: the first run downloads markitdown via uv; later runs reuse it
 5. **Skip what you cannot read**: don't send scans or images through this tool expecting text
 
-## Advanced Backends (markitdown 0.1.8)
+## Advanced Backends (markitdown 0.1.10)
 
 All of these need `markitdown[all]` (or the specific extra). The wrapper starts
 with `markitdown[docx,xls,xlsx,pptx,pdf]` and adds whatever `--extra NAME` asks

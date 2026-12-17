@@ -172,7 +172,7 @@
     },
     {
       "id": 15,
-      "prompt": "格式文档必须与 markitdown 0.1.8 的实际行为一致（工作表、幻灯片、zip、docx 参数）",
+      "prompt": "格式文档必须与 markitdown 0.1.10 的实际行为一致（工作表、幻灯片、zip、docx 参数）",
       "expected_output": "全部工作表、<!-- Slide number: N -->、zip 自动解包、include_formatting 不存在，均已按实测写进 references/formats.md",
       "files": ["references/formats.md"],
       "mode": "source",
@@ -292,7 +292,7 @@
       "expected_output": "URI 识别、--extra 合成 markitdown[...]（all 覆盖其余）、已 Markdown 单独归类、.doc/.ppt 不假装支持",
       "files": ["scripts/convert.py"],
       "mode": "source",
-      "expect_contains": ["def with_spec", "MARKITDOWN_VERSION = \"0.1.8\"", "if \"all\" in names", "def is_uri", "ALREADY_MARKDOWN", "def report_skipped", ".doc and .ppt are NOT here"],
+      "expect_contains": ["def with_spec", "MARKITDOWN_VERSION = \"0.1.10\"", "if \"all\" in names", "def is_uri", "ALREADY_MARKDOWN", "def report_skipped", ".doc and .ppt are NOT here"],
       "expect_not_contains": ["MARKITDOWN_WITH", "find_python"]
     },
     {
@@ -418,7 +418,7 @@
       "files": ["SKILL.md"],
       "mode": "source",
       "expect_contains": [
-        "\nversion: 0.3.6\n",
+        "\nversion: 0.3.7\n",
         "\ndisplay_name: ",
         "\ndisplay_name_en: ",
         "\ndescription_zh: ",

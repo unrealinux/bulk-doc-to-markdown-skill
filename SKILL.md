@@ -1,6 +1,6 @@
 ---
 name: bulk-doc-to-markdown
-version: 0.3.6
+version: 0.3.7
 display_name: 批量文档转 Markdown
 display_name_en: Bulk Document to Markdown
 description: "Use this skill whenever the user wants to read, extract, convert, or summarize a supported document file as Markdown. Triggers include: any mention of 'PDF', 'Word', 'docx', 'PowerPoint', 'pptx', 'Excel', 'xlsx', 'spreadsheet', 'extract text', 'convert to markdown', 'read this document', 'what is in this file', 'summarize this document'. Also triggers when the user provides a file path and asks to see its content in text form. Use for supported document formats that need to be transformed into readable Markdown. Does not OCR images or scanned PDFs. 中文请求同样触发：把 PDF/Word/Excel/PPT 转成 Markdown、读取或提取文档内容、提取表格、批量转换文件夹、看一下这个文件里有什么。"
@@ -49,7 +49,7 @@ uv python list
 ```
 
 markitdown package is auto-installed on first use via uv, pinned to
-`markitdown[docx,xls,xlsx,pptx,pdf]==0.1.8`. The extras matter: the bare package cannot
+`markitdown[docx,xls,xlsx,pptx,pdf]==0.1.10`. The extras matter: the bare package cannot
 read `.docx`, `.xlsx`, `.pptx` or `.pdf` and raises `MissingDependencyException`.
 Expect a 1-2 minute download on the very first conversion; later runs hit the cache.
 That figure assumes a reachable package index — against a slow or blocked PyPI the
@@ -160,7 +160,7 @@ file. That delay is normal — do not kill the process and retry.
     converter sends pictures to an LLM (see `references/formats.md`).
   - Azure Document Intelligence: `MarkItDown(docintel_endpoint="https://<resource>.cognitiveservices.azure.com/")`,
     or the CLI's `--use-docintel`, with `MARKITDOWN_DOCINTEL_ENDPOINT` as the
-    environment fallback. Note: there is no `use_azure_odai` parameter in 0.1.8.
+    environment fallback. Note: there is no `use_azure_odai` parameter in 0.1.10.
 - **No CSV export.** Spreadsheets and tables come back as Markdown tables. Use
   `pandas` or `openpyxl` directly when you need CSV.
 - **No image extraction.** Images inside documents are referenced, not written to disk.
@@ -168,7 +168,7 @@ file. That delay is normal — do not kill the process and retry.
   metadata only (usually nothing) unless you add `--extra audio-transcription`.
   The missing dependency is swallowed, so without the extra you get empty output
   and exit code 0 rather than an error.
-- **`.doc` / `.ppt` are not supported.** markitdown 0.1.8 has no converter for
+- **`.doc` / `.ppt` are not supported.** markitdown 0.1.10 has no converter for
   them and **no LibreOffice path** — they raise `UnsupportedFormatException`.
   Convert to `.docx` / `.pptx` first. Directory mode lists them as skipped.
 - **Images are `.jpg` / `.jpeg` / `.png` only.** Those three are the extensions
@@ -295,7 +295,7 @@ markers in convert.py, package_skill.py and build_offline_bundle.py); and four
 source-level guards that fail the run
 when the wrapper drops `--python 3.12`, loses URI/`--extra`/skip-report support,
 or when the docs reintroduce a parameter markitdown does not have or a format
-claim that contradicts 0.1.8.
+claim that contradicts 0.1.10.
 
 ## When to Use This Skill
 

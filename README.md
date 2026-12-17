@@ -1,6 +1,6 @@
 # bulk-doc-to-markdown Skill
 
-把各种文档转成 Markdown 的技能，引擎是 [microsoft/markitdown](https://github.com/microsoft/markitdown) 0.1.8。符合 [Agent Skills 规范](https://agentskills.io/specification)，可被 Pi、Claude Code 及其它实现加载。
+把各种文档转成 Markdown 的技能，引擎是 [microsoft/markitdown](https://github.com/microsoft/markitdown) 0.1.10。符合 [Agent Skills 规范](https://agentskills.io/specification)，可被 Pi、Claude Code 及其它实现加载。
 
 本项目是社区封装，与 Microsoft 无隶属关系；markitdown 本体由 Microsoft 以 MIT 许可发布，运行时安装。
 
@@ -82,7 +82,7 @@ uv --version
 uv python list
 ```
 
-脚本默认安装的是 `markitdown[docx,xls,xlsx,pptx,pdf]==0.1.8`：基础包读不了 Office 和 PDF，会报 `MissingDependencyException`。首次转换会下载依赖（1-2 分钟），之后走缓存。需要其它后端（音频转写、Outlook 邮件、Azure DI、插件）时用 `--extra <name>`（可重复），或 `--extra all` 一次装全。
+脚本默认安装的是 `markitdown[docx,xls,xlsx,pptx,pdf]==0.1.10`：基础包读不了 Office 和 PDF，会报 `MissingDependencyException`。首次转换会下载依赖（1-2 分钟），之后走缓存。需要其它后端（音频转写、Outlook 邮件、Azure DI、插件）时用 `--extra <name>`（可重复），或 `--extra all` 一次装全。
 
 ## 命令行开关
 
@@ -149,9 +149,9 @@ python3 $SKILL/scripts/convert.py invoice.txt
 | 图片 | `.jpg`、`.jpeg`、`.png` | 只有元数据，**不 OCR**；`gif` / `bmp` / `webp` 不被接受 |
 | 音视频 | `.mp3`、`.wav`、`.m4a`、`.mp4` | 默认只有元数据；转文字需 `--extra audio-transcription` |
 | 压缩包 | `.zip` | 自动解包，每个条目输出 `## File: <名字>` |
-| 不支持 | `.doc`、`.ppt` | markitdown 0.1.8 里没有转换器，也没有 LibreOffice 通道，直接报 `UnsupportedFormatException` |
+| 不支持 | `.doc`、`.ppt` | markitdown 0.1.10 里没有转换器，也没有 LibreOffice 通道，直接报 `UnsupportedFormatException` |
 
-其它实测细节（都对着 0.1.8 的源码和真实文件验证过，不是抄文档）：
+其它实测细节（都对着 0.1.10 的源码和真实文件验证过，不是抄文档）：
 
 - **Word 脚注**渲染成内联 `[[1]](#footnote-1)` + 文末有序列表，不是 `[^1]` 语法。
 - `include_formatting=True` 这个参数**不存在**，传了会被静默忽略；能改样式的只有 `style_map`。
@@ -163,7 +163,7 @@ python3 $SKILL/scripts/convert.py invoice.txt
 
 - **不支持 OCR**：扫描件 PDF 和图片转出来是空的。需要先 OCR
   （`tesseract`），或加 `--extra az-doc-intel` 走 Azure Document Intelligence。
-- **不支持 `.doc` / `.ppt`**：markitdown 0.1.8 没有这两个格式的转换器，也没有
+- **不支持 `.doc` / `.ppt`**：markitdown 0.1.10 没有这两个格式的转换器，也没有
   LibreOffice 通道，直接报 `UnsupportedFormatException`。先另存为 `.docx` /
   `.pptx`。批量模式会把它们列为 skipped。
 - **图片只认 `.jpg` / `.jpeg` / `.png`**。
@@ -198,7 +198,7 @@ python3 evals/make_fixtures.py && python3 evals/run_evals.py
 
 夹具中的 txt/csv/html/docx/pdf/png 与目录树由标准库生成，不需要联网；`sample.xlsx` / `sample.pptx` 通过 uv + `openpyxl` + `python-pptx` 生成（手写 OOXML 很难同时满足这两个读取器），拿不到网络时这两条评测显示为 SKIP 而不是失败。GitHub Release 的包内带夹具，解压后可直接跑 `run_evals.py`，全程离线；SkillHub 上传包按平台规则不含夹具，需要先跑 `make_fixtures.py`。
 
-共 33 条评测，覆盖文本提取（txt/csv/html/docx/pdf/xlsx/pptx，其中 xlsx 夹具含两个工作表）、zip 自动解包、docx 脚注的真实渲染（`[[1]](#footnote-1)` 而不是 `[^1]`）、批量目录结构（含同名不同后缀不互相覆盖、跳过文件带原因上报）、坏文件与好文件混在一起时的退出码与报错、`-o` 落盘、`--json` 汇总、URL（`data:`）与 stdin 输入、`--help` 能力面、`--style-map` 与直接 `MarkItDown(style_map=...)` 结果一致、默认输出目录 `<input>_markdown`、打包脚本的 zip 清单（顶层只有 `bulk-doc-to-markdown/`、不含构建垃圾）、平台上传包的清单（`--for workbuddy` 时 `SKILL.md` 在 zip 根且不带夹具）、离线包支持（优先用 `vendor/python`、`--extra` 被忽略、构建脚本裁剪+自检）、「markitdown 不能 OCR」这条已知限制（图片和音频都断言空输出 + stderr 警告 + 退出码 0），以及四条源码级守卫：包装脚本必须固定 `--python 3.12`、保留 URI/`--extra`/跳过上报，文档不得出现 markitdown 里不存在的参数名、与 0.1.8 实际行为矛盾的格式说明，或把 .doc/.ppt 当成走 LibreOffice。
+共 33 条评测，覆盖文本提取（txt/csv/html/docx/pdf/xlsx/pptx，其中 xlsx 夹具含两个工作表）、zip 自动解包、docx 脚注的真实渲染（`[[1]](#footnote-1)` 而不是 `[^1]`）、批量目录结构（含同名不同后缀不互相覆盖、跳过文件带原因上报）、坏文件与好文件混在一起时的退出码与报错、`-o` 落盘、`--json` 汇总、URL（`data:`）与 stdin 输入、`--help` 能力面、`--style-map` 与直接 `MarkItDown(style_map=...)` 结果一致、默认输出目录 `<input>_markdown`、打包脚本的 zip 清单（顶层只有 `bulk-doc-to-markdown/`、不含构建垃圾）、平台上传包的清单（`--for workbuddy` 时 `SKILL.md` 在 zip 根且不带夹具）、离线包支持（优先用 `vendor/python`、`--extra` 被忽略、构建脚本裁剪+自检）、「markitdown 不能 OCR」这条已知限制（图片和音频都断言空输出 + stderr 警告 + 退出码 0），以及四条源码级守卫：包装脚本必须固定 `--python 3.12`、保留 URI/`--extra`/跳过上报，文档不得出现 markitdown 里不存在的参数名、与 0.1.10 实际行为矛盾的格式说明，或把 .doc/.ppt 当成走 LibreOffice。
 
 批量模式在**同一个解释器**里转完所有文件（`import markitdown` 本身要 5 秒）。实测：4 个文件 21.9s → 6.0s，101 个文件约 9 秒。单文件模式绕不开这 5 秒，等 6-9 秒是正常的，不要当成卡死。
 
@@ -214,7 +214,7 @@ py scripts/build_offline_bundle.py --keep-python --skip-install      # 之后复
 py scripts/build_offline_bundle.py --extras docx,xls,xlsx,pptx,pdf   # 自定义烘进去的 extras
 ```
 
-产物 `dist/bulk-doc-to-markdown-<版本>-offline-<平台>.zip`，实测 **76.3 MiB**（Python 3.12.14 + `markitdown[docx,xls,xlsx,pptx,pdf]==0.1.8`，压缩前 204 MiB）。
+产物 `dist/bulk-doc-to-markdown-<版本>-offline-<平台>.zip`，实测 **76.3 MiB**（Python 3.12.14 + `markitdown[docx,xls,xlsx,pptx,pdf]==0.1.10`，压缩前 204 MiB）。
 
 目标机器上：解压到任意位置，直接跑——不装任何东西、不联网。
 
