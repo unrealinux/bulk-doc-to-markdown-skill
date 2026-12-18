@@ -763,7 +763,7 @@ def main():
         uv_path = find_uv()
         if not uv_path:
             print("Error: uv not found. Install it first:", file=sys.stderr)
-            print("  curl -LsSf https://astral.sh/uv/install.sh | sh", file=sys.stderr)
+            print("  https://docs.astral.sh/uv/getting-started/installation/", file=sys.stderr)
             print("  Windows: uv lives under "
                   "%APPDATA%\\Python\\Python3xx\\Scripts\\uv.exe", file=sys.stderr)
             print("  No network and no uv? Use the offline bundle, or point "

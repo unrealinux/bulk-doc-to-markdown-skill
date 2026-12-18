@@ -1,0 +1,20 @@
+{
+  "code": "bulk-doc-to-markdown",
+  "version": "0.3.8",
+  "type": "skill",
+  "source": "生财 SkillHub",
+  "url": "https://scys.com/skillhub/skills/skl_bulk-doc-to-markdown",
+  "displayName": "批量文档转 Markdown",
+  "description": "把 PDF、Word、Excel、PPT、网页和纯文本批量转成干净的 Markdown，整个文件夹一次转完并保留目录结构。",
+  "examplePrompts": [
+    "帮我把这个文件夹里的 PDF 和 Word 文档全部转成 Markdown，保留文件夹结构",
+    "帮我读一下这份合同的 PDF，把关键条款整理成 Markdown",
+    "把这个 Excel 里的所有工作表提取成 Markdown 表格"
+  ],
+  "itCanHelpYou": [
+    "把一堆资料批量转成 Markdown，方便喂给 AI",
+    "提取 Excel、PPT 里的表格与文字，整理成 Markdown",
+    "把文档转成 Markdown 后建知识库、做笔记归档"
+  ],
+  "dependsOn": []
+}
