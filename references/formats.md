@@ -156,7 +156,7 @@ before metadata is even read.
 
 ### Usage
 ```bash
-uv run --with "markitdown[audio-transcription]" markitdown meeting.mp3
+uv run --with "markitdown[audio-transcription]==0.1.10" markitdown meeting.mp3
 ```
 
 ### Limitations

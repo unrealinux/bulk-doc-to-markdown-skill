@@ -351,17 +351,16 @@
     {
       "id": 30,
       "prompt": "包装脚本必须支持离线包：优先用自带的解释器，不经过 uv",
-      "expected_output": "find_bundled_python 查 vendor/python 与 MARKITDOWN_PYTHON，snippet_command 直跑解释器，--list-plugins 有离线实现",
+      "expected_output": "find_bundled_python 只查 vendor/python（不得接受环境变量或用户输入的解释器路径），snippet_command 直跑解释器，--list-plugins 有离线实现",
       "files": ["scripts/convert.py"],
       "mode": "source",
       "expect_contains": [
         "def find_bundled_python",
-        "MARKITDOWN_PYTHON",
         "def snippet_command",
         "PLUGINS_SNIPPET",
         "offline bundle"
       ],
-      "expect_not_contains": []
+      "expect_not_contains": ["MARKITDOWN_PYTHON"]
     },
     {
       "id": 31,

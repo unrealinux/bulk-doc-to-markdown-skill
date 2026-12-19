@@ -177,7 +177,7 @@ python3 $SKILL/scripts/convert.py invoice.txt
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| `uv not found` | uv 没装或不在 PATH | 装 uv；Windows 通常在 `%APPDATA%\Python\Python3xx\Scripts\uv.exe`；**无外网就用离线包**，或把 `MARKITDOWN_PYTHON` 指向一个已装 markitdown 的解释器 |
+| `uv not found` | uv 没装或不在 PATH | 装 uv；Windows 通常在 `%APPDATA%\Python\Python3xx\Scripts\uv.exe`；**无外网就用离线包**（自带解释器和依赖） |
 | `MissingDependencyException` | 该格式的 extra 没装 | 默认已含 `docx,xls,xlsx,pptx,pdf`；`.msg` / 音频等要加 `--extra` |
 | `UnsupportedFormatException` | markitdown 读不了这个格式 | `.doc` / `.ppt` 先另存；其它格式先转 PDF 或 `.docx` |
 | PDF / 图片输出为空 | 没有文字层，或无 OCR | 先 `tesseract` OCR，或用 `--extra az-doc-intel` |
@@ -186,7 +186,7 @@ python3 $SKILL/scripts/convert.py invoice.txt
 | 等 6-9 秒没反应 | `import markitdown` 本身约 5 秒 | 正常，别中断；批量模式只付一次 |
 | 第一次转换卡很久 | uv 在下载 markitdown 及依赖 | 首次 1-2 分钟，之后走缓存；换成国内镜像源更快（`UV_DEFAULT_INDEX`） |
 | `Conversion failed:` + `Failed to fetch` / `Request failed after 3 retries` / `Connection refused` | 网络被拦或包索引不可达 | 重试没有用：换可达的镜像（`UV_DEFAULT_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple`）跑一次，或改用离线包 |
-| 沙箱里没有 uv、也不许联网 | 托管环境（如 WorkBuddy 类平台）限制 | 用离线包（自带解释器），或把 `MARKITDOWN_PYTHON` 指向一个已装 markitdown 的解释器；别原地重试 |
+| 沙箱里没有 uv、也不许联网 | 托管环境（如 WorkBuddy 类平台）限制 | 用离线包（自带解释器）；别原地重试 |
 | `-d` 报端点缺失 | 用了 Document Intelligence 没给端点 | 加 `-e`，或设 `MARKITDOWN_DOCINTEL_ENDPOINT` |
 | 中文乱码 | 源文件不是 UTF-8 | 另存为 UTF-8 再转 |
 
@@ -223,7 +223,7 @@ bulk-doc-to-markdown\\scripts\\convert.py 你的文档.pdf
 bulk-doc-to-markdown\\scripts\\convert.py D:\文档 --output-dir D:\md --recursive
 ```
 
-原理：`convert.py` 启动时先找 `vendor/python/`（也可以用环境变量 `MARKITDOWN_PYTHON` 指定别的解释器），找到就直接用它跑，**完全跳过 uv 和网络**，并会在 stderr 打一行 `🔌 Offline bundle interpreter:` 让你确认走的是哪条路径。
+原理：`convert.py` 启动时先找技能目录下的 `vendor/python/`，找到就直接用它跑，**完全跳过 uv 和网络**，并会在 stderr 打一行 `🔌 Offline bundle interpreter:` 让你确认走的是哪条路径。
 
 **限制**
 

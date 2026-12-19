@@ -89,7 +89,7 @@ def write_office_fixtures():
                 python_path = line.strip()
                 break
 
-    cmd = [uv, "run", "--with", "openpyxl", "--with", "python-pptx"]
+    cmd = [uv, "run", "--with", "openpyxl==3.1.5", "--with", "python-pptx==1.0.2"]
     if python_path:
         cmd += ["--python", python_path]
     cmd += ["python", "-c", OFFICE_SCRIPT, FIXTURES]

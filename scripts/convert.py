@@ -219,12 +219,9 @@ def find_bundled_python():
 
     scripts/build_offline_bundle.py packs a standalone Python plus markitdown
     into vendor/python/ so the skill works on a host with no network, no Python
-    and no uv. MARKITDOWN_PYTHON overrides it, which also covers "markitdown is
-    already installed in some interpreter I manage myself".
+    and no uv. Nothing else may select an interpreter: the path comes only from
+    the skill's own directory, never from the environment or user input.
     """
-    override = os.environ.get("MARKITDOWN_PYTHON")
-    if override:
-        return override
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     for relative in (("vendor", "python", "python.exe"),
                      ("vendor", "python", "python3"),
@@ -766,9 +763,9 @@ def main():
             print("  https://docs.astral.sh/uv/getting-started/installation/", file=sys.stderr)
             print("  Windows: uv lives under "
                   "%APPDATA%\\Python\\Python3xx\\Scripts\\uv.exe", file=sys.stderr)
-            print("  No network and no uv? Use the offline bundle, or point "
-                  "MARKITDOWN_PYTHON at an interpreter that already has markitdown "
-                  "installed.", file=sys.stderr)
+            print("  No network and no uv? Use the offline bundle (vendor/python/ "
+                  "ships a standalone interpreter with markitdown installed).",
+                  file=sys.stderr)
             sys.exit(1)
 
     if args.list_plugins:

@@ -64,7 +64,7 @@ network, or with both. Two failures look different and neither is fixed by retry
 
 | What you see | What it means | What to do instead |
 |---|---|---|
-| `Error: uv not found. Install it first:` and exit code 1 | No `uv` on `PATH` | Tell the user. If some interpreter already has markitdown, set `MARKITDOWN_PYTHON=/path/to/python`; if the skill ships `vendor/python/`, that is used automatically |
+| `Error: uv not found. Install it first:` and exit code 1 | No `uv` on `PATH` | Tell the user. If the skill ships `vendor/python/`, that interpreter is used automatically |
 | `Conversion failed:` followed by `Failed to fetch:`, `Request failed after 3 retries`, `tcp connect error` or `Connection refused` | Network blocked, or the package index is unreachable | Point `UV_DEFAULT_INDEX` at a reachable mirror and run again once; otherwise use the offline bundle. Do not loop on the same command |
 | Nothing on stdout or stderr for minutes | A first download against a slow index | Wait it out once; if it fails, fall back as above |
 
@@ -186,7 +186,6 @@ file. That delay is normal — do not kill the process and retry.
   interpreter is used and uv is never called — no network is needed. `--extra` is
   then ignored (the dependencies are baked in), and audio transcription or Azure
   backends still need network because those are service calls, not installs.
-  `MARKITDOWN_PYTHON=/path/to/python` overrides which interpreter is used.
 
 ## Supported Formats
 
